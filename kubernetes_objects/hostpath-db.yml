@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: postgres-db
+  labels:
+    app: postgres-db
+spec:
+  nodeSelector:
+    env: test
+  containers:
+    - name: postgres
+      image: postgres:15
+      ports:
+      - containerPort: 5432
+      env:
+        - name: POSTGRES_USER
+          value: flaskuser
+        - name: POSTGRES_PASSWORD
+          value: flaskpass
+        - name: POSTGRES_DB
+          value: flaskdb
+      volumeMounts:
+        - name: myvolume
+          mountPath: /var/lib/postgresql/data
+  volumes:
+  - name: myvolume
+    hostPath:
+      path: /volume/data
+      type: DirectoryOrCreate

@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: db-datils
+  name: db-details
 data:
-  DB_HOST: postgres-service
-  DB_PORT: "5432"
+  POSTGRES_HOST: postgres-service
+  POSTGRES_PORT: "5432"
